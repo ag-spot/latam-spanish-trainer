@@ -1,4 +1,4 @@
-const CACHE='latam-v21';
+const CACHE='latam-v22';
 const ASSETS=['./','./index.html','./app.js?v=18','./phrases.json','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
@@ -14,7 +14,7 @@ self.addEventListener('activate',event=>{
 self.addEventListener('fetch',event=>{
  if(event.request.method!=='GET')return;
  const request=event.request;
- if(request.mode==='navigate'||new URL(request.url).pathname.endsWith('/app.js')){
+ if(request.mode==='navigate'||new URL(request.url).pathname.endsWith('/app.js')||new URL(request.url).pathname.endsWith('/phrases.json')){
   event.respondWith((async()=>{
    try{
     const response=await fetch(request,{cache:'no-store'});
