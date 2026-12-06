@@ -1,5 +1,5 @@
-const CACHE='latam-v23';
-const ASSETS=['./','./index.html','./app.js?v=21','./phrases.json','./manifest.webmanifest','./icon.svg'];
+const CACHE='latam-v24';
+const ASSETS=['./','./index.html','./app.js?v=24','./phrases.json','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
 });
