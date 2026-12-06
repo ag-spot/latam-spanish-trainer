@@ -198,13 +198,13 @@ function setupMicButton(){
  });
 }
 function addUsageNote(container,phrase){
- if(!phrase.usageNote)return;
  const details=document.createElement('details');
+ details.open=true;
  const label=document.createElement('summary');
  label.textContent='Значения и употребление';
  const copy=document.createElement('p');
  copy.className='usage-note';
- copy.textContent=phrase.usageNote;
+ copy.textContent=phrase.usageNote || [phrase.es+' — '+phrase.ru, phrase.context, 'Регион: '+(phrase.region||[]).join(', ')].filter(Boolean).join('\n');
  details.append(label,copy);
  container.append(details);
 }
